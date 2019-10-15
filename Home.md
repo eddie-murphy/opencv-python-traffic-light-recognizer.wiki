@@ -30,6 +30,7 @@ I now create a grayscale version of the image for edge detection but as I later 
 
 
 Then I use canny:
+
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture08.png)
 
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture09.png)
