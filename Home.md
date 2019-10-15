@@ -51,3 +51,43 @@ However, the parameters for this conditional statement are not as stable as I wo
 Plotting the found circular regions for the left image ( I did not run this on the right side):
 
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture10.png)
+
+Now I look for rectangular regions that contain a circular region found above. I also compare the shape of the rectangular region to a “perfect” rectangle. 
+
+![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture11.png)
+
+Since multiple rectangle with circular regions can be found I select the rectangular region that had the best match value with a “perfect” rectangle. Ideally, I would also see how well the circulars matched inside the rectangular region and somehow aggregate these two match values and then compare between the different rectangular regions. 
+
+If multiple circular regions exist in the finally selected rectangular region, I then select the circular region that had the best match value with a “perfect” circle. 
+
+At this point I can draw the rectangle I found, thereby showing I have identified where the traffic light is. In the image below, I only ran the analysis on the left-hand side, but the same process would be done on the right-hand side.
+
+![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture12.png)
+
+Now I have to determine the color of the light. 
+
+I create a mask of the circular region identified earlier and apply it to the original color image. 
+
+![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture13.png)
+![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture14.png)
+
+I now backproject each of my training sets for each color and pick the color that resulted in a probability image with the highest average probability (I am not sure if this is better or worse than thresholding and then counting the number of pixels in the threshold binary image).
+
+Here are my training sets (I’ve uploaded them under the png file names trainforyellow2, trainfor12610, and trainforred):
+
+![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture15.png)
+![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture16.png)
+![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture17.png)
+
+I noticed a lot of variation in the green colors, hence the stitched together green train set. 
+
+For image 10, my code outputs a result of green which is correct. 
+
+As mentioned previously I have failed to write code to determine the success metrics of my approach. I generally know from my own testing that a bug exists for certain images. In certain images, I do detect the circular region of the traffic light, but for some reason this circular region is ignored when finding rectangular regions with circular regions inside them (hence the traffic light is never detected). I probably wrote my code to collect circular regions incorrectly and it happens to fail in certain circumstances. 
+
+My code will most likely fail when the color of light is too washed out and when other circular colored objects exist in the scene, such as the rear lights of the car in front. Also, as previously mentioned, the arbitrary numbers I used in my conditional statements to determine if circular and rectangular regions were worth recording means my approach will most likely fail with images outside of this 14 image data set (it even fails with images within it too). 
+
+So why did I abandon the template matching approach I used in the first submission:
+I continued to improve upon it but found that the image resolution of the source file limited my ability to detect very small traffic lights. Also, there was the issue of determining the color of the lights, as template matching with a red light template and a green light template generally located the same rectangle in the image (meaning I would somehow have to choose which of the colored template matches is the correct one). I could use back projection on that and even combine part of my solution above, but I still ran into the problem with some of the small traffic lights not working. 
+
+I did try using small hand drawn templates for the very small traffic lights, however, I did not quite figure out how to switch between the big version of the template, and the small version of the template, while also scaling the image and maintaining a record of recorded match values. 
