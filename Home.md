@@ -3,13 +3,17 @@ Welcome to the opencv-python-traffic-lights wiki!
 How It Works:
 I’ll use image 10 as a demonstration of how my solution works:
 
+
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture01.png)
+
 
 First, I split the original image into left and right hand sides to make it easier to segment the two traffic lights. I later realized this approach fails if there are multiple traffic lights on one side. I no longer crop the images according to the new directions. 
 
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture02.png)
 
+
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture03.png)
+
 
 
 I then apply mean shift segmentation to the image. I realized that some sort of smoothing might have been a good idea before this but I never implemented smoothing. 
@@ -21,11 +25,15 @@ I now create a grayscale version of the image for edge detection but as I later 
 
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture06.png)
 
+
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture07.png)
+
 
 Then I use canny:
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture08.png)
+
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture09.png)
+
 
 Now I find the contours in the image. I found that findContours on the edge version of the image worked better than findContours on the grayscale version of the image. 
 
@@ -50,11 +58,15 @@ However, the parameters for this conditional statement are not as stable as I wo
 
 Plotting the found circular regions for the left image ( I did not run this on the right side):
 
+
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture10.png)
+
 
 Now I look for rectangular regions that contain a circular region found above. I also compare the shape of the rectangular region to a “perfect” rectangle. 
 
+
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture11.png)
+
 
 Since multiple rectangle with circular regions can be found I select the rectangular region that had the best match value with a “perfect” rectangle. Ideally, I would also see how well the circulars matched inside the rectangular region and somehow aggregate these two match values and then compare between the different rectangular regions. 
 
@@ -62,22 +74,29 @@ If multiple circular regions exist in the finally selected rectangular region, I
 
 At this point I can draw the rectangle I found, thereby showing I have identified where the traffic light is. In the image below, I only ran the analysis on the left-hand side, but the same process would be done on the right-hand side.
 
+
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture12.png)
+
 
 Now I have to determine the color of the light. 
 
 I create a mask of the circular region identified earlier and apply it to the original color image. 
 
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture13.png)
+
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture14.png)
+
 
 I now backproject each of my training sets for each color and pick the color that resulted in a probability image with the highest average probability (I am not sure if this is better or worse than thresholding and then counting the number of pixels in the threshold binary image).
 
 Here are my training sets (I’ve uploaded them under the png file names trainforyellow2, trainfor12610, and trainforred):
 
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture15.png)
+
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture16.png)
+
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture17.png)
+
 
 I noticed a lot of variation in the green colors, hence the stitched together green train set. 
 
