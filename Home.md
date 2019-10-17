@@ -79,7 +79,7 @@ At this point I can draw the rectangle I found, thereby showing I have identifie
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture12.png)
 
 
-Now I have to determine the color of the light. I suppose I could have used template matching, under the assumption that non-illuminated traffic light circles (in this case, the yellow and red circle light) would not produce significant enough circle objects in the canny image. 
+Now I have to determine the color of the light. I suppose I could have used template matching, under the assumption that non-illuminated traffic light circles (in this case, the yellow and red circle light) would not produce significant enough circle objects in the canny image. However, I decided instead to use backprojection (which was found to be less reliable than I would have hoped)
 
 I create a mask of the circular region identified earlier and apply it to the original color image. 
 
