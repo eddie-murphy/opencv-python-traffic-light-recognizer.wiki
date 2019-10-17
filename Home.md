@@ -7,7 +7,7 @@ I’ll use image 10 as a demonstration of how my solution works:
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture01.png)
 
 
-First, I split the original image into left and right hand sides to make it easier to segment the two traffic lights. I later realized this approach fails if there are multiple traffic lights on one side. I no longer crop the images according to the new directions. 
+First, I split the original image into left and right hand sides to make it easier to segment the two traffic lights. This assumes that there are only one traffic light on each side of image (and the visible street). Therefore  this approach fails if there are multiple traffic lights (all of significant enough size in the image) on one side. I no longer crop the images vertically (by cutting out the lower half).
 
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture02.png)
 
