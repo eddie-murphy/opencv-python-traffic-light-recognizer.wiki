@@ -57,7 +57,7 @@ I then run a conditional statement on the circular region that takes in values o
 
 However, the parameters for this conditional statement are not as stable as I would like and required a lot of tweaking. I think it works better than the hough circle approach I mentioned earlier, however, I doubt my code works on other images outside of the 14 image data set. 
 
-Plotting the found circular regions for the left image ( I did not run this on the right side):
+Plotting the found circular regions for the left image ( For the purposes of this demonstration I now only focus on the left hand side):
 
 
 ![](https://github.com/eddie-murphy/opencv-python-traffic-lights/blob/master/imagesforwiki/Picture10.png)
